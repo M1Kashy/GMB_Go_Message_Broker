@@ -38,7 +38,7 @@ func (q *Queue) Get() (res *Message, err error) {
 
 	if q.First == nil {
 		res = nil
-		err = errors.New("Queue is empty!")
+		err = errors.New("Queue " + q.Id + " is empty!")
 		return
 	}
 

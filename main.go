@@ -62,4 +62,5 @@ func main() {
 	mux := http.NewServeMux()
 
 	controllers.InitializeIn(mux, queues, logging)
+	controllers.InitializeOut(mux, queues, logging)
 }

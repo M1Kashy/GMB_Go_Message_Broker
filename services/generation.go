@@ -23,3 +23,29 @@ func GenerateUUID() (string, error) {
 		uuid[10:16],
 	), nil
 }
+
+func IsValidUUID(u string) bool {
+	if len(u) != 36 {
+		return false
+	}
+
+	for i := 0; i < 36; i++ {
+		c := u[i]
+		if i == 8 || i == 13 || i == 18 || i == 23 {
+			if c != '-' {
+				return false
+			}
+			continue
+		}
+
+		isHex := (c >= '0' && c <= '9') ||
+			(c >= 'a' && c <= 'f') ||
+			(c >= 'A' && c <= 'F')
+
+		if !isHex {
+			return false
+		}
+	}
+
+	return true
+}
