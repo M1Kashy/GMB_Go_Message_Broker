@@ -46,6 +46,8 @@ func (q *Queue) Get() (res *Message, err error) {
 
 	q.First = q.First.Next
 
+	res.Next = nil
+
 	if q.First == q.Last {
 		q.Last = nil
 	}

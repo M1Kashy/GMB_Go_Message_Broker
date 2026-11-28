@@ -1,9 +1,13 @@
 package main
 
 import (
+	"GMB/controllers"
 	"GMB/models"
+	"GMB/services"
 	"flag"
 	"fmt"
+	"net/http"
+	"strconv"
 )
 
 func main() {
@@ -21,7 +25,7 @@ func main() {
 	}
 
 	if *queue_count < 1 && !*test {
-		fmt.Println("Queue count can not be less than 0")
+		fmt.Println("Queue count can not be less than 1")
 		return
 	}
 
@@ -30,8 +34,32 @@ func main() {
 		fmt.Println("Get queue count -", *queue_count)
 	}
 
-	if *test {
-		*queue_count = 10_000
-	}
 	queues := make(map[string]*models.Queue)
+
+	if *test {
+		for i := range 10_000 {
+			id := "Some_queue_" + strconv.Itoa(i)
+			queues[id] = &models.Queue{
+				Id: id,
+			}
+		}
+	} else {
+		for range *queue_count {
+			id, err := services.GenerateUUID()
+			if err != nil {
+				fmt.Println("Error with generation:", err)
+				return
+			}
+			queues[id] = &models.Queue{
+				Id: id,
+			}
+			if *logging {
+				fmt.Println("Generated:", id)
+			}
+		}
+	}
+
+	mux := http.NewServeMux()
+
+	controllers.InitializeIn(mux, queues, logging)
 }
