@@ -28,7 +28,7 @@ func InitializeOut(s *http.ServeMux, queues map[string]*models.Queue, logging *b
 			if *logging {
 				fmt.Println("Error: queue does not exist - ", queue_name)
 			}
-			http.Error(w, "Queue does not exist", http.StatusInternalServerError)
+			http.Error(w, "Queue does not exist", http.StatusNotFound)
 			return
 		}
 
@@ -38,7 +38,7 @@ func InitializeOut(s *http.ServeMux, queues map[string]*models.Queue, logging *b
 			if *logging {
 				fmt.Println("Error:", err, queue_name)
 			}
-			http.Error(w, err.Error(), http.StatusInternalServerError)
+			w.WriteHeader(http.StatusNoContent)
 			return
 		}
 		w.Header().Set("Content-Type", "application/json")

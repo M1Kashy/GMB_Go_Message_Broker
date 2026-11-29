@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"net/http"
 	"strconv"
+	"time"
 )
 
 func main() {
@@ -63,4 +64,16 @@ func main() {
 
 	controllers.InitializeIn(mux, queues, logging)
 	controllers.InitializeOut(mux, queues, logging)
+
+	server := &http.Server{
+		Addr:         fmt.Sprintf(":%d", *port),
+		Handler:      mux,
+		ReadTimeout:  5 * time.Second,
+		WriteTimeout: 10 * time.Second,
+	}
+
+	fmt.Println("Server started on port:", *port)
+	if err := server.ListenAndServe(); err != nil {
+		fmt.Println("Server error:", err)
+	}
 }
