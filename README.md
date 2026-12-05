@@ -8,7 +8,7 @@ Http broker based on GO
 
 - **Broker** - Folder with broker
 
-- **Test** - ...
+- **Test** - Test http1 & http2
 
 ## Start guide
 
