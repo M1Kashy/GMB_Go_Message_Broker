@@ -28,7 +28,7 @@ func StartServer(queues map[string]*models.Queue, logging *bool, port *int, cert
 			fmt.Println("Server error:", err)
 		}
 	} else {
-		if err := server.ListenAndServeTLS("cert.pem", "key.pem"); err != nil {
+		if err := server.ListenAndServeTLS("Servers/cert.pem", "Servers/key.pem"); err != nil {
 			fmt.Println("Server error:", err)
 		}
 	}
