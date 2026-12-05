@@ -21,17 +21,17 @@ git clone github.com/M1Kashy/GMB_Go_Message_Broker
     **__Before start broker you need to get or generate sertificate and key__**
 
     if you do not get it - generate!
-        1. install mkcert
+        * install mkcert
             ```bash
             sudo apt install mkcert libnss3-tools
             ```
-        2. Make local sertificate
+        * Make local sertificate
             ```
             mkcert -install
             ```
-        3. Go to broker/Servers/http1And2
-        4. Generate files 
-        
+        * Go to broker/Servers/http1And2
+        * Generate files 
+
             ```bash
             mkcert -cert-file cert.pem -key-file key.pem localhost 127.0.0.1 ::1
             ```
