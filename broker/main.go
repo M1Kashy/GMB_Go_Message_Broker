@@ -1,14 +1,12 @@
 package main
 
 import (
-	"GMB/controllers"
+	"GMB/Servers/http1And2"
 	"GMB/models"
 	"GMB/services"
 	"flag"
 	"fmt"
-	"net/http"
 	"strconv"
-	"time"
 )
 
 func main() {
@@ -16,7 +14,9 @@ func main() {
 	port := flag.Int("port", 8080, "Server port")
 	queue_count := flag.Int("count", 0, "Queues count")
 	logging := flag.Bool("logging", false, "On/Off logging")
-	test := flag.Bool("test", false, "Is it will be tested?")
+	test := flag.Bool("test", false, "Will it be tested?")
+	certFile := flag.String("cert", "", "Path to the http certificate file")
+	keyFile := flag.String("key", "", "Path to the http key file")
 
 	flag.Parse()
 
@@ -60,20 +60,15 @@ func main() {
 		}
 	}
 
-	mux := http.NewServeMux()
-
-	controllers.InitializeIn(mux, queues, logging)
-	controllers.InitializeOut(mux, queues, logging)
-
-	server := &http.Server{
-		Addr:         fmt.Sprintf(":%d", *port),
-		Handler:      mux,
-		ReadTimeout:  5 * time.Second,
-		WriteTimeout: 10 * time.Second,
+	isLocalCertAndKey := false
+	if *certFile == "" || !services.IsExistingFile(*certFile) {
+		isLocalCertAndKey = true
+		fmt.Println("Certificate file can not be empty or unable!")
+	}
+	if *keyFile == "" || !services.IsExistingFile(*keyFile) {
+		isLocalCertAndKey = true
+		fmt.Println("Key file can not be empty or unable!")
 	}
 
-	fmt.Println("Server started on port:", *port)
-	if err := server.ListenAndServe(); err != nil {
-		fmt.Println("Server error:", err)
-	}
+	http1And2.StartServer(queues, logging, port, certFile, keyFile, &isLocalCertAndKey)
 }

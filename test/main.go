@@ -131,7 +131,7 @@ func consume(client *http.Client, qIdx int) {
 		if resp.StatusCode == http.StatusNoContent {
 			resp.Body.Close()
 			emptyGets.Add(1)
-			return
+			return // очередь опустошена (фаза 1 уже завершена)
 		}
 
 		var data ResponceDataOut
