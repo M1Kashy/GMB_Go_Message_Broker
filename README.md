@@ -16,37 +16,43 @@ Http broker based on GO
 ```bash
 git clone github.com/M1Kashy/GMB_Go_Message_Broker
 ```
-2. Certificates & keys
+2. 2. Certificates and Keys
 
-    **__Before start broker you need to get or generate sertificate and key__**
+**Before starting the broker, you need to obtain or generate a certificate and a key.** If you don't have them, follow these steps to generate local ones:
 
-    if you do not get it - generate!
-    
-        * install mkcert
+1. **Install `mkcert`:**
 
-            ```bash
-            sudo apt install mkcert libnss3-tools
-            ```
-        * Make local sertificate
+   ```bash
+   sudo apt install mkcert libnss3-tools
+   ```
 
-            ```
-            mkcert -install
-            ```
+2. **Install the local Certificate Authority (CA):**
 
-        * Go to broker/Servers/http1And2
+   ```bash
+   mkcert -install
+   ```
 
-        * Generate files 
+3. **Navigate to the target directory:**
 
-            ```bash
-            mkcert -cert-file cert.pem -key-file key.pem localhost 127.0.0.1 ::1
-            ```
+   ```bash
+   cd broker/Servers/http1And2
+   ```
 
-3. Start broker
+4. **Generate the certificate and key files:**
 
-    **__Using flags:__**
-        - port - server port
-        - queue_count - count of queues
-        - logging - Off/on logs
-        - test - test version (__look test directory__)
-        - certFile - path to certificate (__leave this blank if you are using generated certificates__)
-        - keyFile - path to key (__leave this blank if you are using generated certificates__)
+   ```bash
+   mkcert -cert-file cert.pem -key-file key.pem localhost 127.0.0.1 ::1
+   ```
+
+---
+
+3. Start the Broker
+
+You can configure the broker startup using the following command-line flags:
+
+* **`-port`** — Server port.
+* **`-queue_count`** — Number of queues.
+* **`-logging`** — Enable or disable logging (`true`/`false`).
+* **`-test`** — Run in test mode *(see the `test` directory for details)*.
+* **`-certFile`** — Path to the certificate file *(leave blank if using the generated `cert.pem`)*.
+* **`-keyFile`** — Path to the private key file *(leave blank if using the generated `key.pem`)*.
