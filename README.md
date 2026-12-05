@@ -12,11 +12,11 @@ Http broker based on GO
 
 ## Start guide
 
-1. Clone repository
+### 1. Clone repository
 ```bash
 git clone github.com/M1Kashy/GMB_Go_Message_Broker
 ```
-2. 2. Certificates and Keys
+### 2. Certificates and Keys
 
 **Before starting the broker, you need to obtain or generate a certificate and a key.** If you don't have them, follow these steps to generate local ones:
 
@@ -46,7 +46,7 @@ git clone github.com/M1Kashy/GMB_Go_Message_Broker
 
 ---
 
-3. Start the Broker
+### 3. Start the Broker
 
 You can configure the broker startup using the following command-line flags:
 
